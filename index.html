@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectoris Capital Fund</title>
+<meta name="claude:search" content="Website for Vectoris Capital Fund, a quantitative investment firm operating across technology, finance, healthcare, energy, industrials and consumer sectors, using mathematical models and automated execution on cross-sector data to capture opportunities and manage downside risk. Visitors read the approach, sector coverage, strategies, research process, risk controls and how to invest, then send an investor enquiry. Austere white, black and concrete monograph style with a large data-to-trade pipeline diagram, like a quant fund or asset manager homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a quiet, exact quant fund speaking to institutions and qualified investors
+   IDEA an architect's monograph: wide margins, concrete planes, one exact drawing of how a trade is made
+   PICTURE the full pipeline from data to models, signals, portfolio, execution and risk, with one yellow order travelling through it
+   COLOUR white, black, concrete #d8d8d4 planes, safety yellow #ffe600 only on the travelling order and the main button; night #1a1a19
+   TYPE Hanken Grotesk 600 display + Hanken Grotesk text
+   LAYOUT laptop: modest title top-left with facts at right, pipeline full width beneath; phone: title, vertical pipeline, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ececea);--mute:light-dark(#55554f,#a9a9a2);--con:light-dark(#d8d8d4,#2a2a28);--con2:light-dark(#efefec,#222220);--line:light-dark(#c4c4be,#3a3a37);--y:#ffe600;--card:light-dark(#ffffff,#1f1f1d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;letter-spacing:-.02em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,58px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.con{background:var(--con)}
+.con2{background:var(--con2)}
+.dark{background:#111;color:#ececea}
+.dark .lead,.dark p{color:#b9b9b2}
+.lead{font-size:18px;color:var(--mute);max-width:60ch}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:40px}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em;text-decoration:none;margin-right:auto}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);padding:8px 0}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:2px;font:600 15px "Hanken Grotesk",sans-serif;text-decoration:none;border:1.5px solid var(--ink);cursor:pointer;white-space:nowrap;background:transparent;color:var(--ink)}
+.btn.y{background:var(--y);border-color:var(--y);color:#111}
+.btn.k{background:var(--ink);color:var(--bg)}
+.dark .btn{border-color:#ececea;color:#ececea}
+.dark .btn.y{color:#111;border-color:var(--y)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px var(--y)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 64px;align-items:end;margin-bottom:36px}
+.hero .lead{margin-top:18px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.facts{display:grid;gap:0;border-top:1.5px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt,.facts b{font-weight:600}
+.facts span{color:var(--mute)}
+.pipe{background:var(--con);padding:22px clamp(14px,2.4vw,28px) 16px}
+.fig{position:relative;min-height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:600 14px "Hanken Grotesk",sans-serif;fill:var(--ink)}
+svg .s{font-weight:400;font-size:13px;fill:var(--mute)}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:14px;color:var(--mute);margin-top:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid4>div{background:var(--bg);padding:26px 22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px}
+.item h3{margin-bottom:10px}
+.item p{color:var(--mute);font-size:16px}
+.item .no{display:block;font-size:14px;color:var(--mute);margin-bottom:14px;border-top:1.5px solid var(--ink);padding-top:12px}
+.dark .item .no{border-color:#ececea}
+.exp{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:14px;align-items:center;font-size:15px}
+.row .v{text-align:right;font-weight:600;white-space:nowrap}
+.track{position:relative;height:28px;background:var(--con2);border:1px solid var(--line)}
+.track i{position:absolute;top:0;bottom:0}
+.track .mid{position:absolute;top:-6px;bottom:-6px;left:50%;width:1.5px;background:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 40px}
+.ctrl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1.5px solid #ececea}
+.ctrl div{padding:18px 24px 18px 0;border-bottom:1px solid #3a3a37}
+.ctrl b{display:block;color:#fff;font-size:17px;margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;border-bottom:1.5px solid var(--ink)}
+td:first-child{font-weight:600;width:28%}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.form label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.form .full{grid-column:1/-1}
+select,input[type=text],input[type=email],textarea{width:100%;font:16px "Hanken Grotesk",sans-serif;padding:11px 12px;border:1.5px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink)}
+textarea{min-height:120px;resize:vertical}
+.cb{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--mute)}
+.cb input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#111}
+.ok{display:none;border:1.5px solid var(--ink);background:var(--con2);padding:14px;font-size:15px}
+.legal{font-size:14px;color:var(--mute);max-width:90ch}
+footer{background:#111;color:#b9b9b2;font-size:15px}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px}
+footer h3{color:#fff;font-size:16px;margin-bottom:10px}
+footer a{display:block;text-decoration:none;padding:3px 0}
+footer a:hover{color:#fff}
+footer .legal{color:#8f8f88;border-top:1px solid #333;margin-top:32px;padding-top:18px;max-width:none}
+@media(max-width:1000px){.fig{min-height:500px}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero .top,.head,.grid3,.grid2{grid-template-columns:minmax(0,1fr)}footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}.ctrl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.links{display:none}.grid4,.steps,.form{grid-template-columns:minmax(0,1fr)}.fig{min-height:560px}.row{grid-template-columns:6em minmax(0,1fr) 4em}td:first-child{width:38%}th,td{padding:10px 8px 10px 0}}
+@keyframes run{0%{offset-distance:0%}100%{offset-distance:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#tok{animation:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" fill="currentColor"/><path d="M7 20L14 8l7 12" stroke="var(--bg)" stroke-width="2.4" fill="none" stroke-linejoin="miter"/><circle cx="14" cy="8" r="2.6" fill="#ffe600"/></svg>Vectoris Capital Fund</a>
+    <div class="links"><a href="#approach">Approach</a><a href="#sectors">Sectors</a><a href="#strategies">Strategies</a><a href="#process">Process</a><a href="#risk">Risk</a><a href="#technology">Technology</a><a href="#investors">Investors</a></div>
+    <a class="btn k" href="#contact">Investor enquiries</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>A quantitative investment firm working across every major sector</h1>
+        <p class="lead">We are a quantitative investment firm operating across all major global business sectors—from technology, finance, and healthcare to energy, industrials, and consumer markets. By applying mathematical modeling and automated execution to cross-sector data, we capture market opportunities and manage downside risk regardless of how individual industries perform.</p>
+        <div class="acts"><a class="btn y" href="#contact">Request the investor pack</a><a class="btn" href="#approach">How we invest</a></div>
+      </div>
+      <dl class="facts" aria-label="Fund at a glance">
+        <div><dt>Firm type</dt><span>Quantitative investment firm</span></div>
+        <div><dt>Coverage</dt><span>Technology, finance, healthcare, energy, industrials, consumer</span></div>
+        <div><dt>Objective</dt><span>Returns regardless of how individual industries perform</span></div>
+        <div><dt>Method</dt><span>Mathematical models, automated execution</span></div>
+        <div><dt>Investors</dt><span>Institutions, family offices and qualified investors</span></div>
+      </dl>
+    </div>
+    <div class="pipe">
+      <div class="fig" id="fig"><svg id="ps" role="img" aria-label="Pipeline: market data feeds models, models produce signals, signals build a long and short portfolio, orders are executed automatically, and risk monitoring feeds back into the models"></svg></div>
+      <div class="cap"><span>How a Vectoris trade is made, from raw data to a hedged position</span><span>Every step is automated, logged and monitored</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="approach">
+  <div class="wrap">
+    <div class="head">
+      <h2>Systematic by design, balanced across sectors by construction</h2>
+      <p class="lead">Decisions come from tested models applied consistently, not from forecasts about where the market goes next. Long and short positions are balanced within and across sectors, so results depend on the edge we measure, not on whether any one industry rises or falls.</p>
+    </div>
+    <div class="grid2">
+      <div class="grid3" style="grid-template-columns:minmax(0,1fr);gap:28px">
+        <div class="item"><span class="no">Pooled capital</span><h3>One fund, institutional scale</h3><p>Investor capital is pooled into a single vehicle, giving every investor access to the same strategies, execution and risk controls.</p></div>
+        <div class="item"><span class="no">Proprietary models</span><h3>Mathematics finds the inefficiency</h3><p>Statistical and machine-learning models scan thousands of instruments for mispricings that are persistent, measurable and tradable.</p></div>
+        <div class="item"><span class="no">Automated algorithms</span><h3>Machines execute, people oversee</h3><p>Orders are sized, routed and hedged by algorithm, removing emotion and delay while researchers supervise every change.</p></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:6px">How the book balances, sector by sector</h3>
+        <p class="lead" style="font-size:16px;margin-bottom:22px">In each sector, long positions in companies the models rate cheap (right) are offset by short positions in those they rate expensive (left), leaving little net exposure.</p>
+        <div class="exp" id="exp"></div>
+        <p class="legal" style="margin-top:18px">Illustrative example of portfolio construction, not actual fund exposures or performance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band con2" id="sectors">
+  <div class="wrap">
+    <div class="head"><h2>One model framework across six global sectors</h2><p class="lead">The same research and execution engine runs across every major sector of the global economy. Diversifying across industries means no single sector’s cycle decides our results.</p></div>
+    <div class="grid3" id="sec"></div>
+  </div>
+</section>
+
+<section class="band con" id="strategies">
+  <div class="wrap">
+    <div class="head"><h2>Four strategy families, one risk budget</h2><p class="lead">Strategies are diversified across signals, holding periods and asset classes, and share a single, centrally managed risk budget.</p></div>
+    <div class="grid4" id="strat"></div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="head"><h2>From hypothesis to live capital</h2><p class="lead">No model trades fund capital until it has passed every stage below. Most ideas do not.</p></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band dark" id="risk">
+  <div class="wrap">
+    <div class="head"><h2 style="color:#fff">Risk is managed before return is sought</h2><p class="lead">Risk limits are set independently of the research team and enforced automatically, in real time, at the position, strategy and fund level.</p></div>
+    <div class="ctrl" id="ctrl"></div>
+  </div>
+</section>
+
+<section class="band con2" id="technology">
+  <div class="wrap">
+    <div class="head"><h2>Research, data and technology built in-house</h2><p class="lead">Our edge depends on clean data, rigorous research and fast, reliable systems, so we build and own all three.</p></div>
+    <div class="grid3">
+      <div class="item"><span class="no">Data</span><h3>Clean, point-in-time data</h3><p>Market, fundamental and alternative datasets are cleaned, aligned and stored exactly as they were known at the time, so backtests never see the future.</p></div>
+      <div class="item"><span class="no">Research</span><h3>A scientific method</h3><p>Every idea starts as a written hypothesis, is tested out of sample and is reviewed by researchers who did not build it.</p></div>
+      <div class="item"><span class="no">Infrastructure</span><h3>Low-latency, fault-tolerant</h3><p>Execution, monitoring and reconciliation systems run with redundancy and automatic kill switches across every venue we trade.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="investors">
+  <div class="wrap">
+    <div class="head"><h2>Investing with Vectoris</h2><p class="lead">The fund is offered privately to eligible investors only. Full terms are set out in the fund’s offering documents, provided after an eligibility review.</p></div>
+    <div class="grid2">
+      <div style="overflow-x:auto">
+        <table>
+          <thead><tr><th>Topic</th><th>What to expect</th></tr></thead>
+          <tbody>
+            <tr><td>Who can invest</td><td>Institutions, pension funds, endowments, family offices and individuals who meet qualified or accredited investor requirements in their jurisdiction.</td></tr>
+            <tr><td>Fund terms</td><td>Minimum investment, fees, subscription and redemption terms are set out in the offering memorandum.</td></tr>
+            <tr><td>Reporting</td><td>Monthly performance and risk reports, quarterly investor letters and annual financial statements.</td></tr>
+            <tr><td>Transparency</td><td>Exposure breakdowns by asset class, region and strategy, and a due diligence questionnaire on request.</td></tr>
+            <tr><td>Oversight</td><td>Independent service providers for fund administration, custody and audit, named in the offering documents.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="margin-bottom:18px">How to become an investor</h3>
+        <div class="grid3" style="grid-template-columns:minmax(0,1fr);gap:22px">
+          <div class="item"><span class="no">Step 1</span><h3>Send an enquiry</h3><p>Tell us about your organisation and investment objectives.</p></div>
+          <div class="item"><span class="no">Step 2</span><h3>Eligibility review</h3><p>We confirm you qualify to invest under the rules that apply to you.</p></div>
+          <div class="item"><span class="no">Step 3</span><h3>Due diligence</h3><p>Receive the offering documents and meet the investment and operations teams.</p></div>
+          <div class="item"><span class="no">Step 4</span><h3>Subscribe</h3><p>Complete subscription and onboarding checks, then capital is invested at the next dealing date.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band con" id="careers">
+  <div class="wrap head" style="margin-bottom:0">
+    <h2>Join a team of researchers, engineers and traders</h2>
+    <div><p class="lead" style="color:var(--ink)">We hire mathematicians, physicists, statisticians and software engineers who want their ideas tested against real markets.</p><div class="acts"><a class="btn k" href="#contact" id="cbtn">Ask about careers</a></div></div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="wrap">
+    <div class="head"><h2>Investor enquiries</h2><p class="lead">The investor relations team replies within two business days. Information is provided only to eligible investors.</p></div>
+    <form class="form" id="cf" novalidate>
+      <div><label for="nm">Name</label><input type="text" id="nm" autocomplete="name"></div>
+      <div><label for="em">Email</label><input type="email" id="em" autocomplete="email"></div>
+      <div><label for="org">Organisation</label><input type="text" id="org" autocomplete="organization"></div>
+      <div><label for="typ">Investor type</label><select id="typ"><option>Institution or pension fund</option><option>Endowment or foundation</option><option>Family office</option><option>Qualified individual investor</option><option>Consultant or allocator</option><option>Careers</option><option>Other</option></select></div>
+      <div class="full"><label for="msg">Message</label><textarea id="msg"></textarea></div>
+      <label class="cb full"><input type="checkbox" id="elig"><span>I confirm I am, or represent, a qualified or accredited investor under the rules of my jurisdiction.</span></label>
+      <div class="full acts" style="margin-top:0"><button class="btn y" type="submit">Prepare enquiry</button></div>
+      <div class="full ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div class="cols">
+      <div><h3>Vectoris Capital Fund</h3><p>A quantitative investment firm applying mathematical models and automated execution across all major global business sectors.</p></div>
+      <div><h3>The fund</h3><a href="#approach">Approach</a><a href="#sectors">Sectors</a><a href="#strategies">Strategies</a><a href="#process">Research process</a><a href="#risk">Risk management</a></div>
+      <div><h3>Investors</h3><a href="#investors">Investing with us</a><a href="#contact">Investor enquiries</a><a href="#careers">Careers</a></div>
+      <div><h3>Contact</h3><a href="#contact">Investor enquiries</a><a href="#careers">Careers</a></div>
+    </div>
+    <p class="legal">Important information: this website is for information only and is not an offer to sell, or a solicitation of an offer to buy, any interest in the fund. Any offer is made only through the fund’s offering documents and only to eligible investors where lawful. Investing in the fund involves substantial risk, including loss of capital; market-neutral strategies can still lose money. Past performance does not guarantee future results. © 2026 Vectoris Capital Fund.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ST=[['Statistical arbitrage','Short-horizon trades on temporary price gaps between related securities, closed as prices converge.','Days'],['Equity market-neutral','Long and short equity portfolios balanced by sector, factor and beta, ranked by proprietary models.','Weeks'],['Systematic macro','Trend and carry signals across futures in rates, currencies, commodities and indices.','Weeks to months'],['Volatility and relative value','Pricing differences in options and volatility across related instruments and maturities.','Days to weeks']];
+$('#strat').innerHTML=ST.map(s=>`<div class="item"><h3>${s[0]}</h3><p style="margin-top:10px">${s[1]}</p><p style="margin-top:14px;color:var(--ink);font-size:15px"><b>Typical holding:</b> ${s[2]}</p></div>`).join('');
+const PR=[['Hypothesis','A researcher writes down an economic reason an inefficiency should exist, before touching data.'],['Backtest','The idea is tested on clean, point-in-time history, net of realistic costs and slippage.'],['Out-of-sample','The model must hold up on data it has never seen, across different market regimes.'],['Peer review','Independent researchers try to break it: overfitting, data leaks and hidden risks.'],['Paper trading','The model runs live without capital until its live results match its research.'],['Live allocation','Capital is added gradually within the fund’s risk budget, and reviewed continuously.']];
+$('#steps').innerHTML=PR.map((p,i)=>`<div class="item"><span class="no">Stage ${i+1}</span><h3>${p[0]}</h3><p style="margin-top:10px">${p[1]}</p></div>`).join('');
+const RC=[['Net market exposure','Long and short books are balanced to keep sensitivity to overall market moves low.'],['Position and sector limits','Caps on any single position, sector, country and factor prevent concentration.'],['Volatility targeting','Position sizes scale with measured risk, shrinking when markets turn turbulent.'],['Drawdown controls','Pre-set loss levels automatically reduce risk at the strategy and fund level.'],['Stress testing','Portfolios are run daily through historical crises and hypothetical shocks.'],['Liquidity management','Positions are sized to the market depth needed to exit them in an orderly way.']];
+$('#ctrl').innerHTML=RC.map(r=>`<div><b>${r[0]}</b><p>${r[1]}</p></div>`).join('');
+const SE=[['Technology','Semiconductors, software, internet platforms and hardware.','Earnings revisions, product cycles, supply-chain signals'],['Finance','Banks, insurers, asset managers and payments companies.','Rate sensitivity, credit spreads, balance-sheet quality'],['Healthcare','Pharmaceuticals, biotech, medical devices and providers.','Trial and approval timelines, pricing, patent cliffs'],['Energy','Oil and gas, utilities, renewables and energy services.','Commodity curves, inventories, production costs'],['Industrials','Manufacturing, aerospace, transport and capital goods.','Order books, shipping volumes, input costs'],['Consumer','Retail, staples, autos, travel and leisure.','Spending data, pricing power, seasonal demand']];
+$('#sec').innerHTML=SE.map(x=>`<div class="item"><span class="no">Sector</span><h3>${x[0]}</h3><p style="margin-top:10px">${x[1]}</p><p style="margin-top:10px;color:var(--ink);font-size:15px"><b>Models watch:</b> ${x[2]}</p></div>`).join('');
+const EX=[['Technology',14,-13],['Finance',11,-11],['Healthcare',10,-9],['Energy',8,-8],['Industrials',9,-9],['Consumer',10,-10]];
+const sc=2.2,net=EX.reduce((a,e)=>a+e[1]+e[2],0);
+$('#exp').innerHTML=EX.map(e=>{const n=e[1]+e[2];return `<div class="row"><span>${e[0]}</span><div class="track"><i style="left:${50-(-e[2])*sc}%;width:${-e[2]*sc}%;background:var(--mute)"></i><i style="left:50%;width:${e[1]*sc}%;background:var(--ink)"></i><span class="mid"></span></div><span class="v">${n>0?'+':n<0?'−':''}${Math.abs(n)}%</span></div>`}).join('')+`<div class="row" style="font-weight:600"><span>Whole fund</span><div class="track"><i style="left:50%;width:${Math.max(net*sc,1.5)}%;background:#ffe600;outline:1.5px solid var(--ink)"></i><span class="mid"></span></div><span class="v">${net>0?'+':''}${net}%</span></div>`;
+// pipeline drawing
+const N=[['Cross-sector data','Prices and fundamentals in every sector'],['Models','Statistical and ML research'],['Signals','Ranked buy and sell views'],['Portfolio','Balanced long and short book'],['Execution','Automated order routing'],['Risk monitor','Live limits and kill switches']];
+const s=$('#ps'),fig=$('#fig');
+const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;const v=W<880;let o='',pts=[];
+ if(!v){const n=N.length,gap=16,bw=(W-gap*(n-1))/n,bh=Math.min(150,H*0.48),y=(H-bh)/2-18;
+  N.forEach((d,i)=>{const x=i*(bw+gap);pts.push([x+bw/2,y+bh/2]);
+   o+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><rect x="${x}" y="${y}" width="${bw}" height="5" fill="var(--ink)"/>`;
+   o+=`<text x="${x+12}" y="${y+32}">${d[0]}</text>`+wrap(d[1],x+12,y+56,bw-24);
+   if(bw>=150)o+=glyph(i,x+bw-34,y+bh-34);
+   if(i<n-1)o+=`<path d="M${x+bw+2} ${y+bh/2}h${gap-4}" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ar)"/>`;});
+  const fy=y+bh+34;o+=`<path d="M${W-((W-gap*5)/6)/2} ${y+bh+2}V${fy}H${((W-gap*5)/6)/2}V${y+bh+8}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="5 5" marker-end="url(#ar2)"/><text class="s" x="${W/2}" y="${fy+22}" text-anchor="middle">Risk results feed back into the models</text>`;
+  pts=pts.map(p=>[p[0],y-14]);
+ } else {const n=N.length,gap=14,bh=(H-gap*(n-1))/n,bw=W-40;
+  N.forEach((d,i)=>{const y=i*(bh+gap);pts.push([bw+20,y+bh/2]);
+   o+=`<rect x="0" y="${y}" width="${bw}" height="${bh}" fill="var(--bg)" stroke="var(--ink)" stroke-width="1.5"/><rect x="0" y="${y}" width="5" height="${bh}" fill="var(--ink)"/>`;
+   o+=`<text x="18" y="${y+bh/2-4}">${d[0]}</text><text class="s" x="18" y="${y+bh/2+16}">${d[1]}</text>`;
+   if(i<n-1)o+=`<path d="M${bw/2} ${y+bh+2}v${gap-4}" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#ar)"/>`;});
+ }
+ const path='M'+pts.map(p=>p.join(' ')).join(' L');
+ s.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>`+o+`<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="1" stroke-dasharray="2 4" opacity=".5"/><circle id="tok" r="8" fill="#ffe600" stroke="#111" stroke-width="2" style="offset-path:path('${path}');animation:run 7s linear infinite"/>`;};
+const wrap=(t,x,y,w)=>{const ws=t.split(' '),max=Math.max(8,Math.floor(w/7.2));let ln=[],cur='';ws.forEach(a=>{if((cur+' '+a).trim().length>max){ln.push(cur);cur=a}else cur=(cur+' '+a).trim()});ln.push(cur);return ln.map((l,i)=>`<text class="s" x="${x}" y="${y+i*18}">${l}</text>`).join('')};
+const glyph=(i,x,y)=>{const g=[`<path d="M${x} ${y+20}l6-8 6 4 6-10 6 6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`,`<path d="M${x+2} ${y+22}c6-24 18-24 24 0" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M${x} ${y+24}h28" stroke="var(--ink)"/>`,`<path d="M${x+4} ${y+20}l8-12 8 12M${x+4} ${y+6}l8 12" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`,`<rect x="${x}" y="${y+4}" width="12" height="20" fill="var(--ink)"/><rect x="${x+16}" y="${y+8}" width="12" height="16" fill="var(--con)" stroke="var(--ink)"/>`,`<path d="M${x} ${y+14}h22M${x+16} ${y+8}l8 6-8 6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>`,`<circle cx="${x+14}" cy="${y+14}" r="11" fill="none" stroke="var(--ink)" stroke-width="1.6"/><path d="M${x+14} ${y+14}l6-6" stroke="var(--ink)" stroke-width="1.6"/>`];return g[i]};
+const ro=new ResizeObserver(draw);ro.observe(fig);
+$('#cbtn').addEventListener('click',()=>{$('#typ').value='Careers'});
+$('#cf').addEventListener('submit',e=>{e.preventDefault();const ok=$('#ok'),nm=$('#nm').value.trim(),em=$('#em').value.trim();ok.style.display='block';
+ if(!nm||!/^\S+@\S+\.\S+$/.test(em)){ok.textContent='Please add your name and a valid email.';return}
+ if(!['Careers','Other'].includes($('#typ').value)&&!$('#elig').checked){ok.textContent='Please confirm investor eligibility, or choose Careers or Other.';return}
+ ok.textContent=`Thank you, ${nm}. Online enquiries are not connected yet, so this enquiry has not been sent. Please contact the investor relations team directly.`;});
+}
+</script>
+</body>
+</html>
